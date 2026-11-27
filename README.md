@@ -72,4 +72,4 @@ C++을 이용하여 RISC-V 32비트 명령어를 해독하고 실행하는 시�
 
 ## 8. 공동 보고서
 
-Google Docs 링크: (추가 예정)
+Google Docs 링크: https://docs.google.com/document/d/18a_0Pxx-uGekInwT37Dc9vvtOmtuTG038lUDj-BXrbo/edit?tab=t.0#heading=h.ru8wktotl46t
