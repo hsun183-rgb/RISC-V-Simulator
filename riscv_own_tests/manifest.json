@@ -1,0 +1,146 @@
+[
+  {
+    "name": "test01_arithmetic",
+    "title": "ADD / SUB / ADDI 및 레지스터 덮어쓰기",
+    "text_bytes": 44,
+    "data_bytes": 0,
+    "expected_pc": "0x00040028",
+    "expected_stdout": "PC 0x00040028 invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test02_bitwise",
+    "title": "AND / OR / ANDI / ORI 및 음수 즉시값",
+    "text_bytes": 48,
+    "data_bytes": 8,
+    "expected_pc": "0x0004002c",
+    "expected_stdout": "PC 0x0004002c invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test03_overflow_lui",
+    "title": "LUI, 32비트 Overflow / Underflow 및 즉시값 경계",
+    "text_bytes": 80,
+    "data_bytes": 32,
+    "expected_pc": "0x0004004c",
+    "expected_stdout": "PC 0x0004004c invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test04_x0",
+    "title": "x0 고정: 모든 레지스터 쓰기 명령어",
+    "text_bytes": 96,
+    "data_bytes": 44,
+    "expected_pc": "0x0004005c",
+    "expected_stdout": "PC 0x0004005c invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test05_memory",
+    "title": "LW / SW, little-endian, 음수 Offset, 부분 입력 및 최종 주소",
+    "text_bytes": 44,
+    "data_bytes": 7,
+    "expected_pc": "0x00040028",
+    "expected_stdout": "PC 0x00040028 invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test06_branches",
+    "title": "BEQ / BNE / BLT / BGE의 참·거짓 및 signed 경계",
+    "text_bytes": 108,
+    "data_bytes": 4,
+    "expected_pc": "0x00040068",
+    "expected_stdout": "PC 0x00040068 invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test07_backward_loop",
+    "title": "역방향 분기와 반복 횟수",
+    "text_bytes": 32,
+    "data_bytes": 8,
+    "expected_pc": "0x0004001c",
+    "expected_stdout": "PC 0x0004001c invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test08_full_segments",
+    "title": "text / data 1KB 및 큰 양의 분기 변위",
+    "text_bytes": 1024,
+    "data_bytes": 1024,
+    "expected_pc": "0x000403fc",
+    "expected_stdout": "PC 0x000403fc invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test09_invalid_r_funct7",
+    "title": "지원하지 않는 R-type funct7",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x022081b3",
+    "expected_exit": 0
+  },
+  {
+    "name": "test10_invalid_i_funct3",
+    "title": "지원하지 않는 I-type funct3",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x00111193",
+    "expected_exit": 0
+  },
+  {
+    "name": "test11_invalid_load_funct3",
+    "title": "지원하지 않는 Load funct3",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x00008183",
+    "expected_exit": 0
+  },
+  {
+    "name": "test12_invalid_store_funct3",
+    "title": "지원하지 않는 Store funct3",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x00008023",
+    "expected_exit": 0
+  },
+  {
+    "name": "test13_invalid_branch_funct3",
+    "title": "지원하지 않는 Branch funct3",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x0020e463",
+    "expected_exit": 0
+  },
+  {
+    "name": "test14_invalid_opcode",
+    "title": "지원하지 않는 opcode (ECALL)",
+    "text_bytes": 24,
+    "data_bytes": 8,
+    "expected_pc": "0x0004000c",
+    "expected_stdout": "PC 0x0004000c invalid instruction 0x00000073",
+    "expected_exit": 0
+  },
+  {
+    "name": "test15_exact_limit",
+    "title": "정확히 100만 개 실행 후 정상 종료",
+    "text_bytes": 28,
+    "data_bytes": 4,
+    "expected_pc": "0x00040018",
+    "expected_stdout": "PC 0x00040018 invalid instruction 0x00000000",
+    "expected_exit": 0
+  },
+  {
+    "name": "test16_over_limit_optional",
+    "title": "실행 제한 초과(선택 진단)",
+    "text_bytes": 28,
+    "data_bytes": 4,
+    "expected_pc": null,
+    "expected_stdout": "",
+    "expected_exit": "nonzero"
+  }
+]

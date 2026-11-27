@@ -1,0 +1,20 @@
+기계어 교차검증: Clang RV32I assembler + llvm-objcopy (독립 인코딩 비교, invalid .word는 원시값 그대로 비교)
+기대 출력 교차검증: 이전 Python 시뮬레이터 (AI 작성, 독립 구현으로 간주하지 않음)
+팀 C++ 시뮬레이터: 아직 미완성, 실행하지 않음
+
+test01_arithmetic: encoding PASS / reference output PASS
+test02_bitwise: encoding PASS / reference output PASS
+test03_overflow_lui: encoding PASS / reference output PASS
+test04_x0: encoding PASS / reference output PASS
+test05_memory: encoding PASS / reference output PASS
+test06_branches: encoding PASS / reference output PASS
+test07_backward_loop: encoding PASS / reference output PASS
+test08_full_segments: encoding PASS / reference output PASS
+test09_invalid_r_funct7: encoding PASS / reference output PASS
+test10_invalid_i_funct3: encoding PASS / reference output PASS
+test11_invalid_load_funct3: encoding PASS / reference output PASS
+test12_invalid_store_funct3: encoding PASS / reference output PASS
+test13_invalid_branch_funct3: encoding PASS / reference output PASS
+test14_invalid_opcode: encoding PASS / reference output PASS
+test15_exact_limit: encoding PASS / reference output PASS
+test16_over_limit_optional: encoding PASS / reference output PASS
