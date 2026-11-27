@@ -14,7 +14,7 @@ C++을 이용하여 RISC-V 32비트 명령어를 해독하고 실행하는 시�
 |---|---|---|
 | 지현서 | main.cpp, simulator.h | 전체 구조, Fetch, PC 갱신, 종료 처리, 코드 통합 |
 | 문다인 | decode.cpp | 명령어 해독, Immediate 추출, 부호 확장 |
-| 김지수 | alu.cpp | 산술·논리 연산, 레지스터 처리, Overflow 처리 |
+| 김지수 | alu.cpp | 산술·논리 연산, 레지스터 처리, Overflow 처리, 자체 데이터 제작, 보고서 작성 |
 | 배인환 | memory.cpp | 메모리 접근, LW/SW, 바이너리 입출력 |
 | 신형은 | branch.cpp | 조건 분기, 테스트 자동화 및 검증 |
 
