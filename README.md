@@ -73,3 +73,49 @@ C++을 이용하여 RISC-V 32비트 명령어를 해독하고 실행하는 시�
 ## 8. 공동 보고서
 
 Google Docs 링크: https://docs.google.com/document/d/18a_0Pxx-uGekInwT37Dc9vvtOmtuTG038lUDj-BXrbo/edit?tab=t.0#heading=h.ru8wktotl46t
+
+
+## 9. 조건 분기 구현 및 테스트 안내 (신형은)
+
+- `branch.cpp`: BEQ/BNE/BLT/BGE의 조건을 판정하며 `evaluateBranch()`는 분기 여부만 반환합니다. BLT/BGE는 부호 있는 32비트 값으로 비교합니다.
+- PC와 레지스터는 변경하지 않습니다. PC 갱신은 `main.cpp`, 즉시값 추출과 부호 확장은 `decode.cpp`에서 수행합니다.
+- 2026-11-28 MSYS2 UCRT64에서 분기 단독 검사 32개 통과: `32 branch checks passed`. 같은 값, 다른 값, 음수 및 signed 경계값을 검사했습니다.
+- 전체 시뮬레이터 통합 검증은 나머지 소스 통합 후 진행 예정입니다.
+
+### 분기 단독 테스트
+
+저장소 루트에서 실행합니다. MSYS2 UCRT64 / Bash 기준:
+
+```bash
+g++ -std=c++17 branch.cpp test_branch.cpp -o test_branch.exe
+./test_branch.exe
+```
+
+PowerShell에서는 실행 명령을 `.\test_branch.exe`로 사용합니다.
+
+### 전체 빌드 시 주의
+
+`test_branch.cpp`에는 별도의 `main()`이 있으므로 전체 시뮬레이터 빌드에 포함하지 않습니다. `g++ *.cpp` 대신 아래처럼 파일을 지정합니다.
+
+```bash
+g++ -std=c++17 main.cpp decode.cpp alu.cpp memory.cpp branch.cpp -o simulator.exe
+```
+
+### 통합 후 자동 검증
+
+`run_tests.py`는 Python 3 표준 라이브러리와 기존 `riscv_own_tests`의 입력/기대 결과를 사용합니다. 테스트별 임시 작업 폴더에서 실행하므로 기존 기대 결과를 덮어쓰지 않습니다.
+
+```bash
+python run_tests.py --exe ./simulator.exe --tests ./riscv_own_tests
+python run_tests.py --exe ./simulator.exe --tests ./riscv_own_tests --optional
+```
+
+- 기본: 정상 종료 테스트 15개. `--optional`: 실행 한도 초과 진단 포함.
+- 종료 코드, 표준 출력, `data.out`의 바이트 내용과 크기를 비교합니다.
+- 기본적으로 CRLF/LF는 동일하게 취급합니다. 줄바꿈까지 정확히 비교하려면 `--strict-newlines`를 추가합니다.
+- 현재 자동 검증 도구의 팀 통합본 대상 실행은 미실시입니다.
+- `.exe`, `.o` 등 컴파일 결과물은 업로드하지 않습니다.
+
+### 통합 전 확인 사항
+
+현재 `decode.cpp`의 LUI 즉시값은 이미 12비트 시프트된 값입니다. 위 공통 규칙의 시프트 전 전달 설명과 차이가 있으므로 Decode/ALU 담당자가 전달 방식을 합의하고 문서와 구현을 맞춰 주세요.
