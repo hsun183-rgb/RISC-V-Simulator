@@ -1,6 +1,7 @@
 #ifndef SIMULATOR_H
 #define SIMULATOR_H
 
+#include <vector>
 #include <cstdint>
 #include <cstddef>
 #include <string>
@@ -15,7 +16,7 @@ constexpr uint32_t MAX_INSTRUCTIONS = 1000000;
 struct CPU {
     uint32_t pc = TEXT_BASE;
     uint32_t reg[32] = {};
-    uint8_t text[MEMORY_SIZE] = {};
+    std::vector<uint8_t> text;
     uint8_t data[MEMORY_SIZE] = {};
     std::size_t textSize = 0;
 };
