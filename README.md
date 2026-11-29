@@ -51,7 +51,10 @@ C++을 이용하여 RV32I 명령어 중 지정된 14개의 명령어를 지원�
 - 명세서에서 지정한 종료 메시지 외 불필요한 표준 출력 금지
 - 명령어 메모리 시작 주소: `0x00040000`
 - 데이터 메모리 시작 주소: `0x10000000`
-- 명령어 및 데이터 메모리 크기: 각각 1,024바이트
+- 명령어 메모리는 std::vector<uint8_t>를 사용하여 입력 파일 크기에 따라 동적으로 할당
+- 명령어 메모리는 1,024바이트로 제한하지 않음
+- 명령어 인출 시 실제 적재된 명령어 메모리의 크기 및 4바이트 주소 정렬 검사
+- 데이터 메모리 크기: 1,024바이트 고정
 - 최대 정상 명령어 실행 횟수: 1,000,000회
 - 실행 한도 도달 후 다음 명령어가 Invalid이면 정상 종료하고, 지원 명령어이면 실행하지 않고 비정상 종료
 
@@ -78,17 +81,39 @@ Invalid instruction이 인출되면 해당 명령어를 실행하지 않고 data
 - Compiler: g++
 - Test Environment: Python 3.15.2
 
+### 의존성
+
+- C++17을 지원하는 컴파일러
+- Python 3 (자동화 테스트 실행 시 필요)
+- 자동화 테스트는 Python 표준 라이브러리를 사용하므로 별도의 외부 패키지 설치가 필요하지 않음
+
 ## 6. 컴파일 및 실행 방법
 
-전체 소스 코드 작성 및 통합 후 실행
+### 컴파일
 
-컴파일:
+프로젝트 루트 디렉터리에서 다음 명령어를 실행합니다.
 
-`g++ -std=c++17 main.cpp decode.cpp alu.cpp memory.cpp branch.cpp -o simulator.exe`
+```bash
+g++ -std=c++17 -Wall -Wextra main.cpp decode.cpp alu.cpp memory.cpp branch.cpp -o simulator.exe
+```
 
-실행:
+test_alu.cpp, test_branch.cpp, test_decode.cpp는 별도의 main() 함수를 포함하는 단위 테스트 파일이므로 전체 시뮬레이터 빌드에 포함하지 않습니다.
 
-`.\simulator.exe text.bin data.bin`
+### 실행
+
+Windows PowerShell 기준:
+
+```powershell
+.\simulator.exe text.bin data.bin
+```
+
+### 입출력 파일
+
+- text.bin: RISC-V 명령어 바이너리 파일
+- data.bin: 초기 데이터 메모리 바이너리 파일
+- data.out: 정상 종료 시 현재 작업 디렉터리에 생성되는 1,024바이트 바이너리 파일
+
+입력 파일이 다른 디렉터리에 위치한 경우 해당 파일의 경로를 지정합니다.
 
 ## 7. 공동 작업 안내
 
