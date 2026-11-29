@@ -175,9 +175,9 @@ python run_tests.py --exe ./simulator.exe --tests ./riscv_own_tests --optional
 - `memory.cpp`: `readWord()`, `writeWord()`, `executeMemory()`, `loadFiles()`, `saveData()`를 구현했습니다.
 - `readWord()` / `writeWord()`: 4바이트 단위의 메모리 읽기·쓰기를 Little-endian 방식으로 처리하며, 포인터 및 인덱스 범위(`0 ~ 1020`)를 검사합니다.
 - `executeMemory()`: `LW`/`SW`의 유효 주소를 32비트 모듈러 덧셈(`cpu.reg[rs1] + static_cast<uint32_t>(imm)`)으로 계산해 음수 offset을 처리합니다. 데이터 세그먼트 범위(`0x10000000 ~ 0x100003FF`)와 4바이트 정렬을 검증하며, `LW` 실행 시 `x0` 레지스터는 항상 0을 유지합니다. PC는 변경하지 않습니다.
-- `loadFiles()`: 적재 전 `cpu.text`와 `cpu.data`를 0으로 초기화합니다. `text.bin`(`1~1,024`바이트, 4의 배수)을 적재해 실제 크기를 `cpu.textSize`에 저장하고, `data.bin`(`0~1,024`바이트)을 적재합니다(빈 파일 허용, 나머지 영역 0 유지).
+- `loadFiles()`: 적재 전 `cpu.text`를 비우고 `cpu.data`를 0으로 초기화합니다. `text.bin`(4바이트의 양의 정수배,std::vector<uint8_t> 동적 크기 지원)을 적재해 실제 크기를 `cpu.textSize`에 저장하고, `data.bin`(`0~1,024`바이트)을 적재합니다(빈 파일 허용, 나머지 영역 0 유지).
 - `saveData()`: `cpu.data` 전체를 현재 작업 디렉터리의 `data.out`에 1,024바이트 바이너리로 저장(기존 파일 덮어쓰기)하며, 별도의 표준 출력을 하지 않습니다.
-- 2026-11-28 `g++ -std=c++17 -Wall -Wextra` 기준 경고 없이 컴파일 및 단독 검증을 통과했습니다(Little-endian 읽기/쓰기, 음수 offset, `0x100003FC` 경계 접근, `x0` 보호, 정렬·범위 초과 예외, `riscv_own_tests`의 0B·7B·1024B `data.bin` 적재 및 `data.out` 1,024바이트 출력 확인).
+- 2026-11-28 `g++ -std=c++17 -Wall -Wextra` 기준 경고 없이 컴파일 및 단독 검증을 통과했습니다(Little-endian 읽기/쓰기, 음수 offset, `0x100003FC` 경계 접근, `x0` 보호, 정렬·범위 초과 예외,1,028B text.bin 동적 적재,`riscv_own_tests`의 0B·7B·1024B `data.bin` 적재 및 `data.out` 1,024바이트 출력 확인).
 
 ## 11. 명령어 해독 및 즉시값 처리 구현 안내 (문다인)
 
