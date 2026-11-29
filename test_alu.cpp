@@ -52,7 +52,8 @@ int main() {
         cpu.reg[3] = c.b;
         cpu.reg[4] = 0xdeadbeefu;
         cpu.data[0] = 0x5a;
-        cpu.text[0] = 0x13;
+        cpu.text = {0x13, 0, 0, 0};
+        cpu.textSize = cpu.text.size();
         const CPU before = cpu;
         Instruction inst = decode(c.raw);
         if (inst.op != c.op || inst.rd != c.rd || inst.imm != c.imm) {
@@ -69,7 +70,7 @@ int main() {
         }
         if (cpu.pc != before.pc || cpu.textSize != before.textSize ||
             !std::equal(cpu.data, cpu.data + MEMORY_SIZE, before.data) ||
-            !std::equal(cpu.text, cpu.text + MEMORY_SIZE, before.text)) {
+            cpu.text != before.text) {
             std::cerr << "Unexpected CPU state change: " << c.name << '\n';
             return 1;
         }
