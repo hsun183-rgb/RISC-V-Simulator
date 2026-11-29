@@ -13,9 +13,9 @@ uint32_t fetch(const CPU& cpu) {
     uint32_t index = cpu.pc - TEXT_BASE;
 
     // 메모리 범위 및 주소 정렬 확인
-    if (index > MEMORY_SIZE - 4 ||
-        index + 4 > cpu.textSize ||
-        index % 4 != 0) {
+    if (index % 4 != 0 ||
+        index >= cpu.text.size() ||
+        cpu.text.size() - index < 4) {
         throw std::out_of_range("Invalid fetch address");
     }
 
