@@ -1,6 +1,6 @@
 기계어 교차검증: Clang RV32I assembler + llvm-objcopy (독립 인코딩 비교, invalid .word는 원시값 그대로 비교)
 기대 출력 교차검증: 이전 Python 시뮬레이터 (AI 작성, 독립 구현으로 간주하지 않음)
-팀 C++ 시뮬레이터: 아직 미완성, 실행하지 않음
+팀 C++ 시뮬레이터: 최종 통합 및 실행 검증 완료 (16/16 PASS)
 
 test01_arithmetic: encoding PASS / reference output PASS
 test02_bitwise: encoding PASS / reference output PASS
