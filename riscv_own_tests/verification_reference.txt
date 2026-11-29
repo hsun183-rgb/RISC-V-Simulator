@@ -18,3 +18,25 @@ test13_invalid_branch_funct3: encoding PASS / reference output PASS
 test14_invalid_opcode: encoding PASS / reference output PASS
 test15_exact_limit: encoding PASS / reference output PASS
 test16_over_limit_optional: encoding PASS / reference output PASS
+
+
+[최종 팀 C++ 시뮬레이터 검증]
+
+검증 상태: 완료
+추가 AI 보조 검증 환경: Linux, g++ 14.2.0, Python 3.13.5
+
+교수님 제공 샘플: 5/5 PASS
+자체 통합 테스트: 16/16 PASS
+ALU 단위 테스트: 38/38 PASS
+Decode 단위 테스트: 30/30 PASS
+Branch 단위 테스트: 32/32 PASS
+
+정상 종료 테스트 15개:
+종료 코드 0, 기대 표준 출력 및 data.out 1,024바이트 일치.
+
+실행 한도 초과 진단 1개:
+비정상 종료 및 기대 표준 출력 일치.
+
+자체 테스트는 --optional --strict-newlines 옵션을 적용하여 검증하였다.
+
+비공개 채점 데이터는 검증 대상에 포함되지 않는다.
