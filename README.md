@@ -33,6 +33,7 @@ C++을 이용하여 RV32I 명령어 중 지정된 14개의 명령어를 지원�
 | run_tests.py | 자동화 테스트 실행 및 검증 |
 | riscv_own_tests/ | 자체 테스트 입력 및 기대 출력 |
 | riscv_own_tests/generate_tests.py | 자체 테스트 데이터 생성 코드 |
+| test_decode.cpp | 디코더 단위 테스트 |
 
 ## 3. 공통 구현 규칙
 
@@ -142,9 +143,7 @@ python run_tests.py --exe ./simulator.exe --tests ./riscv_own_tests --optional
 - 현재 자동 검증 도구의 팀 통합본 대상 실행은 미실시입니다.
 - `.exe`, `.o` 등 컴파일 결과물은 업로드하지 않습니다.
 
-### 통합 전 확인 사항
 
-현재 `decode.cpp`의 LUI 즉시값은 이미 12비트 시프트된 값입니다. 위 공통 규칙의 시프트 전 전달 설명과 차이가 있으므로 Decode/ALU 담당자가 전달 방식을 합의하고 문서와 구현을 맞춰 주세요.
 
 ## 10. 메모리 및 바이너리 입출력 구현 안내 (배인환)
 
@@ -154,3 +153,12 @@ python run_tests.py --exe ./simulator.exe --tests ./riscv_own_tests --optional
 - `loadFiles()`: 적재 전 `cpu.text`와 `cpu.data`를 0으로 초기화합니다. `text.bin`(`1~1,024`바이트, 4의 배수)을 적재해 실제 크기를 `cpu.textSize`에 저장하고, `data.bin`(`0~1,024`바이트)을 적재합니다(빈 파일 허용, 나머지 영역 0 유지).
 - `saveData()`: `cpu.data` 전체를 현재 작업 디렉터리의 `data.out`에 1,024바이트 바이너리로 저장(기존 파일 덮어쓰기)하며, 별도의 표준 출력을 하지 않습니다.
 - 2026-11-28 `g++ -std=c++17 -Wall -Wextra` 기준 경고 없이 컴파일 및 단독 검증을 통과했습니다(Little-endian 읽기/쓰기, 음수 offset, `0x100003FC` 경계 접근, `x0` 보호, 정렬·범위 초과 예외, `riscv_own_tests`의 0B·7B·1024B `data.bin` 적재 및 `data.out` 1,024바이트 출력 확인).
+
+## 11. 명령어 해독 및 즉시값 처리 구현 안내 (문다인)
+
+- `decode.cpp`: `decode()`와 `signExtend()`를 구현했습니다.
+- `decode()`: Fetch에서 전달받은 32비트 기계어에서 `opcode`, `funct3`, `funct7`과 레지스터 번호를 추출하여 지원 명령어 14종을 판별합니다. 미지원 인코딩은 `Operation::INVALID`로 반환하며, PC·레지스터·메모리는 변경하지 않습니다.
+- 즉시값 처리: I형은 연속된 12비트를 추출하고, S형과 B형은 흩어진 비트를 재조합합니다. I형과 S형은 12비트, B형은 13비트로 부호를 확장합니다. B형 즉시값은 현재 PC에 바로 더할 수 있는 바이트 단위 변위이며, `LUI` 즉시값은 하위 12비트를 0으로 채워 전달하므로 ALU에서 다시 시프트하지 않습니다.
+- `signExtend()`: 지정된 비트 폭의 값을 2의 보수로 해석하여 `int32_t`로 반환합니다. 예를 들어 12비트 값 `0xfff`는 `-1`로 해석합니다.
+- `test_decode.cpp`: 정상 해독 17개, 미지원 인코딩 판별 7개, 부호 확장 6개 등 총 30개 사례를 검사합니다. 테스트용 헤더를 사용한 단독 검증에서 `30 Decode checks passed`를 확인했습니다. 별도의 `main()`이 있으므로 전체 시뮬레이터 빌드에는 포함하지 않습니다.
+- 단위 테스트 빌드: 저장소 루트에서 `g++ -std=c++17 -Wall -Wextra -Wpedantic decode.cpp test_decode.cpp -o test_decode.exe`를 실행합니다. Bash에서는 `./test_decode.exe`, PowerShell에서는 `.\test_decode.exe`로 테스트를 실행합니다.
