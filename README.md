@@ -1,8 +1,5 @@
 # RISC-V-Simulator
 2026-2 컴퓨터구조 2조 RISC-V 시뮬레이터 구현 프로젝트
-# RISC-V Simulator
-
-2026학년도 2학기 컴퓨터구조 2조 프로젝트
 
 ## 1. 프로젝트 개요
 
@@ -27,7 +24,7 @@ C++을 이용하여 RISC-V 32비트 명령어를 해독하고 실행하는 시�
 - 지원하지 않는 명령어는 Operation::INVALID로 반환
 - 조건 분기 함수는 분기 여부만 true 또는 false로 반환
 - B-type Immediate는 부호 확장이 완료된 바이트 단위 변위로 전달
-- LUI Immediate는 시프트 전 상위 20비트 값을 전달하고 ALU에서 12비트 시프트 수행 (합의 필요)
+- LUI Immediate는 Decode 단계에서 12비트 시프트가 완료된 값으로 전달하며, ALU에서는 추가 시프트 없이 해당 값을 레지스터에 저장
 - 메모리 읽기 및 쓰기는 Little-endian 방식 사용
 - loadFiles()에서 실제 명령어 파일 크기를 cpu.textSize에 저장
 - data.out은 정확히 1,024바이트로 출력
@@ -47,9 +44,11 @@ C++을 이용하여 RISC-V 32비트 명령어를 해독하고 실행하는 시�
 
 ## 5. 개발 환경
 
+- OS: Windows
 - Language: C++17
 - IDE: Visual Studio Code
 - Compiler: g++
+- Test Environment: Python 3.15.2
 
 ## 6. 컴파일 및 실행 방법
 
